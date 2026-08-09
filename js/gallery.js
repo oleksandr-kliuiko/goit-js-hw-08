@@ -78,7 +78,6 @@ const elements = images.map(img => {
     image.classList.add("gallery-image");
     image.src = img.preview;
     image.alt = img.description;
-    // image.dataset.source = img.original;
     image.setAttribute("data-source", img.original);
 
     link.append(image);
@@ -88,3 +87,10 @@ const elements = images.map(img => {
 
 const gallery = document.querySelector(".gallery");
 gallery.append(...elements);
+
+gallery.addEventListener("click", event => {
+  event.preventDefault();
+
+  const instance = basicLightbox.create(`<img src="${event.target.dataset.source}">`);
+  instance.show();
+})
